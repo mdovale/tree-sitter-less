@@ -77,34 +77,11 @@
   "}"
 ] @punctuation.bracket
 
-; Line comments (// …) — same as SCSS
+; Line comments (// …) — from tree-sitter-css extras
 (js_comment) @comment @spell
 
-[
-  "@at-root"
-  "@debug"
-  "@error"
-  "@extend"
-  "@forward"
-  "@mixin"
-  "@use"
-  "@warn"
-] @keyword
-
-"@function" @keyword.function
-
-"@return" @keyword.return
-
-"@include" @keyword.import
-
-[
-  "@while"
-  "@each"
-  "@for"
-  "from"
-  "through"
-  "in"
-] @keyword.repeat
+; Do not list SCSS-only @ literals (e.g. @forward, @use, @mixin) — tree-sitter rejects
+; query strings that are not tokens in the LESS grammar (QueryError.nodeType).
 
 [
   ">="
